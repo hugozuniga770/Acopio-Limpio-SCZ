@@ -190,7 +190,8 @@ class AcopioIntegracionTest extends BaseDePruebas {
     void laSaludYLasPaginasResponden() throws Exception {
         web.perform(get("/api/salud")).andExpect(status().isOk()).andExpect(jsonPath("$.estado").value("ok"));
         web.perform(get("/index.html")).andExpect(status().isOk())
-                .andExpect(content().string(containsString("Acopio Limpio SCZ")));
+                .andExpect(content().string(containsString("Acopio Limpio SCZ")))
+                .andExpect(content().string(containsString("Cancelar este pedido")));
         web.perform(get("/admin.html")).andExpect(status().isOk())
                 .andExpect(content().string(containsString("Pedidos de piloto")));
     }

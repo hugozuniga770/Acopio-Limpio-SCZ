@@ -173,6 +173,7 @@ input[type=range] { width: 100%; accent-color: var(--lima); min-height: 32px; ma
 .hondo .estado.error { color: #ffb59a; }
 .estado.ok { font-weight: 700; }
 .calc-resultado.cargando .grande, .calc-resultado.cargando .cadena { opacity: .55; }
+.calc-resultado.desactualizado .grande, .calc-resultado.desactualizado .cadena { opacity: .3; }
 .supuestos { margin-top: 18px; background: var(--hondo-2); border-radius: var(--radio); padding: 16px 24px; }
 .supuestos summary { cursor: pointer; font-weight: 700; min-height: 32px; }
 .supuestos ol { margin: 10px 0; padding-left: 20px; }

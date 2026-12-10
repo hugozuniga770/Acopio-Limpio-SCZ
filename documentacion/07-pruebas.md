@@ -58,7 +58,7 @@ Para correr integración y e2e contra PostgreSQL en la compu: `PRUEBAS_DATABASE_
 | :-- | :-- |
 | `unVisitanteCalculaPideUnPilotoYLoCancela` | Abre la página → calcula 548,1 kWh/mes → envía un pedido → lo cancela con su código → la base queda vacía |
 | `elEquipoVeLosPedidosEnElPanelYLosBorra` | Abre el panel → con clave falsa no ve nada → con la clave ve los dos pedidos → los borra |
-| `todosLosArchivosQueUsanLasPaginasExisten` | Lee `index.html` y `admin.html` y pide cada CSS, JS e imagen que usan: todos responden 200 |
+| `todosLosArchivosQueUsanLasPaginasExisten` | Lee `index.html` y `admin.html` y pide cada CSS, JS e imagen que usan: todos responden 200, con `Cache-Control: no-cache`, y 304 si no cambiaron (así nadie se queda con una versión vieja después de publicar) |
 
 ### En vivo (3) · `envivo/PruebaEnVivoTest`
 

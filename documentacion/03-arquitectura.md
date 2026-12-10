@@ -54,3 +54,5 @@ Tabla `solicitud_piloto` ([`schema.sql`](../src/main/resources/schema.sql)): `id
 | D-07 | Ilustración SVG propia en la portada | Los renders de Canva no se pudieron descargar desde el entorno de trabajo; se puede reemplazar por el render (05 §6) |
 | D-08 | Cada pedido trae su propio código para cancelarlo; en la base solo queda su huella | Quien se equivocó lo arregla sin pedirle nada al equipo, y la prueba en vivo borra su pedido sin conocer `ADMIN_CLAVE` |
 | D-09 | Pruebas en pirámide 80 / 15 / 5 con etiquetas de JUnit 5 (`@Tag`) | Las unitarias son rápidas y van primero; integración y punta a punta usan PostgreSQL de verdad en GitHub Actions |
+| D-10 | Los archivos de la página van con `Cache-Control: no-cache` (el navegador pregunta y recibe 304 si no cambiaron) | Con 1 hora de caché, quien ya había abierto la página seguía viendo la versión vieja después de publicar (pasó con el botón «Cancelar este pedido») |
+| D-11 | Las pruebas usan el mismo `application.properties` que Render (sin copia en `src/test`) | Así se prueba la configuración real; la clave de prueba la pone `BaseDePruebas` |

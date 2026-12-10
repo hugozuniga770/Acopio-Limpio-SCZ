@@ -84,9 +84,11 @@
       if (pedido !== pedidoActual) return;
       if (!respuesta.ok) throw new Error(cuerpo.error || "No se pudo calcular.");
       pintar(cuerpo);
+      resultado.classList.remove("desactualizado");
       mostrarEstado("");
     } catch (error) {
       if (pedido !== pedidoActual) return;
+      resultado.classList.add("desactualizado"); // los números de antes quedan apagados hasta corregir el dato
       const sinConexion = error instanceof TypeError || error instanceof SyntaxError;
       mostrarEstado(sinConexion ? "No pudimos conectar con el servidor. Probá de nuevo en un momento." : error.message, "error");
     } finally {

@@ -115,6 +115,13 @@ class RecorridoCompletoTest extends BaseDePruebas {
             HttpResponse<String> respuesta = pedir("GET", archivo, null);
             assertEquals(200, respuesta.statusCode(), archivo);
             assertFalse(respuesta.body().isBlank(), archivo + " está vacío");
+            // El navegador debe preguntar en cada visita si el archivo cambió; si no, después de una
+            // publicación alguien podría quedarse con el JS o el CSS viejo.
+            assertTrue(respuesta.headers().firstValue("Cache-Control").orElse("").contains("no-cache"),
+                    archivo + " no tiene Cache-Control: no-cache");
+            String fecha = respuesta.headers().firstValue("Last-Modified").orElseThrow();
+            assertEquals(304, pedir("GET", archivo, null, "If-Modified-Since", fecha).statusCode(),
+                    archivo + " debería responder 304 si no cambió");
         }
     }
 }

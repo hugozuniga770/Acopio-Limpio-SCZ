@@ -64,7 +64,8 @@ a { color: inherit; }
 .boton.chico { min-height: 40px; padding: 0 16px; font-size: 15px; }
 .boton-lima { background: var(--lima); color: var(--tinta-fija); }
 .boton-borde { background: transparent; color: var(--crema-fija); border-color: #f4efdf99; }
-.boton-hondo { background: var(--hondo); color: var(--crema-fija); width: 100%; }
+/* En modo oscuro el verde se pierde sobre las tarjetas: ahí el botón pasa a lima. */
+.boton-hondo { background: light-dark(var(--hondo), var(--lima)); color: light-dark(var(--crema-fija), var(--tinta-fija)); width: 100%; }
 .pildora {
   display: inline-block; padding: 6px 14px; border-radius: 999px;
   font: 700 12px/1.2 "Space Mono", ui-monospace, monospace;

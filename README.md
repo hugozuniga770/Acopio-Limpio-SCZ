@@ -9,7 +9,7 @@
 | Tecnología | Java 17, Spring Boot 4.1 (JdbcTemplate), PostgreSQL en Render, HTML + CSS + JavaScript, Docker, Maven |
 | Versión | 1.0 |
 | Fecha | 09/12/2026 |
-| Estado | Código terminado: 16 pruebas automáticas en verde y probado contra PostgreSQL. Falta publicarlo en Render (§4, unos 10 minutos) |
+| Estado | Publicado en <https://acopio-limpio-scz.onrender.com> · 16 pruebas automáticas en verde y probado contra PostgreSQL |
 
 ## 1. Qué hace
 
@@ -84,7 +84,7 @@ No hace falta prender nada en la compu: Render compila el proyecto con el `Docke
 1. Entrá a <https://dashboard.render.com> y entrá con **GitHub**.
 2. **New → Blueprint**. Si pide permiso, en GitHub elegí **Only select repositories → Acopio-Limpio-SCZ** (el repo es privado).
 3. Elegí el repo, dejá el nombre que propone y tocá **Deploy Blueprint**. Se crean dos cosas: la base `acopio-db` y el servicio `acopio-limpio-scz`.
-4. Esperá el primer despliegue (5 a 10 minutos). Cuando diga **Live**, abrí la dirección que muestra arriba, algo como `https://acopio-limpio-scz.onrender.com`.
+4. Esperá el primer despliegue (el 09/12/2026 tardó unos 2 minutos). Cuando diga **Live**, abrí la dirección que muestra arriba: hoy es <https://acopio-limpio-scz.onrender.com>.
 5. La clave del panel está en el servicio → **Environment → ADMIN_CLAVE**. Usala en `https://…onrender.com/admin.html`.
 
 Cada `git push` a `main` vuelve a publicar la página sola. Si algo falla: [05 · Operación](documentacion/05-operacion.md) §4.

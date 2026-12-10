@@ -45,3 +45,5 @@ Resultado del 09/12/2026: **16 de 16 en verde**. Además se probó el `.jar` con
 | Enviar el formulario vacío | El navegador marca los campos que faltan |
 | Enviar un pedido completo | «¡Listo, …!» y aparece en `/admin.html` |
 | Escanear el QR impreso con dos celulares | Abre la página publicada |
+
+**Prueba en vivo del 09/12/2026** (<https://acopio-limpio-scz.onrender.com>): la calculadora respondió desde el servidor (0,5 kg → Bs 152 al mes, 5,1 kWh al día), `/api/salud` pasó el chequeo de Render contra la base, y el QR del modo feria se decodificó como `https://acopio-limpio-scz.onrender.com/`.

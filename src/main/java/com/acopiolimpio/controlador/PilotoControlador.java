@@ -1,21 +1,29 @@
 package com.acopiolimpio.controlador;
 
+import com.acopiolimpio.modelo.PedidoRegistrado;
 import com.acopiolimpio.modelo.SolicitudPiloto;
 import com.acopiolimpio.repositorio.PilotoRepositorio;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.security.SecureRandom;
 import java.util.ArrayList;
+import java.util.HexFormat;
 import java.util.List;
+import java.util.NoSuchElementException;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 /**
- * Valida los pedidos de piloto, los guarda y deja verlos solo con la clave de administración.
+ * Valida los pedidos de piloto, los guarda, deja verlos solo con la clave de administración
+ * y deja borrarlos con esa clave o con el código que recibió quien hizo el pedido.
  */
 @Component
 public class PilotoControlador {
 
     public static final List<String> ROLES = List.of("Administración", "Residente", "Personal del condominio", "Otro");
+
+    private static final SecureRandom AZAR = new SecureRandom();
 
     private PilotoRepositorio repositorio;
     private String claveAdministracion;
@@ -27,15 +35,15 @@ public class PilotoControlador {
     }
 
     /**
-     * Revisa cada campo, limpia los espacios y guarda. Devuelve el id nuevo.
-     * Si el campo trampa viene lleno (un robot), no guarda nada y devuelve 0.
+     * Revisa cada campo, limpia los espacios y guarda. Devuelve el id nuevo y un código para cancelar.
+     * Si el campo trampa viene lleno (un robot), no guarda nada y devuelve id 0.
      */
-    public int registrar(SolicitudPiloto solicitud) {
+    public PedidoRegistrado registrar(SolicitudPiloto solicitud) {
         if (solicitud == null) {
             throw new IllegalArgumentException("Faltan los datos del formulario.");
         }
         if (solicitud.sitio() != null && !solicitud.sitio().isBlank()) {
-            return 0;
+            return new PedidoRegistrado(0, "");
         }
         String nombre = obligatorio(solicitud.nombre(), 80, "Tu nombre");
         String rol = obligatorio(solicitud.rol(), 30, "Tu rol");
@@ -55,7 +63,10 @@ public class PilotoControlador {
         if (!Boolean.TRUE.equals(solicitud.acepta())) {
             throw new IllegalArgumentException("Necesitamos tu permiso para escribirte por WhatsApp.");
         }
-        return repositorio.insertar(nombre, rol, condominio, viviendas, whatsapp, comentario.isEmpty() ? null : comentario);
+        String codigo = nuevoCodigo();
+        int id = repositorio.insertar(nombre, rol, condominio, viviendas, whatsapp,
+                comentario.isEmpty() ? null : comentario, huella(codigo));
+        return new PedidoRegistrado(id, codigo);
     }
 
     /** La lista completa, solo si la clave coincide con ADMIN_CLAVE. */
@@ -66,13 +77,50 @@ public class PilotoControlador {
         return repositorio.listar();
     }
 
+    /**
+     * Borra un pedido. Lo puede hacer el equipo (con la clave) o quien lo envió (con su código).
+     *
+     * @throws NoSuchElementException si no existe ese pedido
+     * @throws SecurityException      si la clave y el código no sirven
+     */
+    public void borrar(int id, String clave, String codigo) {
+        String huellaGuardada = repositorio.huellaDelCodigo(id)
+                .orElseThrow(() -> new NoSuchElementException("No existe ese pedido."));
+        boolean conCodigo = codigo != null && !codigo.isBlank() && !huellaGuardada.isEmpty()
+                && iguales(huella(codigo.trim()), huellaGuardada);
+        if (!conCodigo && !claveCorrecta(clave)) {
+            throw new SecurityException("Código o clave incorrectos.");
+        }
+        repositorio.borrar(id);
+    }
+
     /** Compara sin cortar a la mitad (así no se puede adivinar la clave por el tiempo de respuesta). */
     boolean claveCorrecta(String clave) {
         if (claveAdministracion == null || claveAdministracion.isBlank() || clave == null) {
             return false;
         }
-        return MessageDigest.isEqual(clave.getBytes(StandardCharsets.UTF_8),
-                claveAdministracion.getBytes(StandardCharsets.UTF_8));
+        return iguales(clave, claveAdministracion);
+    }
+
+    /** 32 caracteres al azar (128 bits): imposible de adivinar. */
+    static String nuevoCodigo() {
+        byte[] bytes = new byte[16];
+        AZAR.nextBytes(bytes);
+        return HexFormat.of().formatHex(bytes);
+    }
+
+    /** En la base se guarda la huella SHA-256 del código, nunca el código. */
+    static String huella(String codigo) {
+        try {
+            byte[] resumen = MessageDigest.getInstance("SHA-256").digest(codigo.getBytes(StandardCharsets.UTF_8));
+            return HexFormat.of().formatHex(resumen);
+        } catch (NoSuchAlgorithmException error) {
+            throw new IllegalStateException("Java sin SHA-256", error);
+        }
+    }
+
+    private static boolean iguales(String a, String b) {
+        return MessageDigest.isEqual(a.getBytes(StandardCharsets.UTF_8), b.getBytes(StandardCharsets.UTF_8));
     }
 
     private static String obligatorio(String valor, int maximo, String campo) {

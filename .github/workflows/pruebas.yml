@@ -1,4 +1,6 @@
-# Corre las 16 pruebas en cada push y Pull Request (documentacion/07-pruebas.md).
+# Pirámide de pruebas 80/15/5 (documentacion/07-pruebas.md), un trabajo por cada piso:
+#   unitarias (80 %) → integración con PostgreSQL de verdad (15 %) → de punta a punta (5 %).
+# Si un piso falla, los de arriba no corren. Corre en cada push y Pull Request a main.
 name: Pruebas
 
 on:
@@ -6,10 +8,11 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
 
 jobs:
-  java:
-    name: Java (JUnit 5 con H2)
+  unitarias:
+    name: 1 · Unitarias (80 %)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -18,5 +21,57 @@ jobs:
           distribution: temurin
           java-version: "21"
           cache: maven
-      - name: Pruebas
-        run: ./mvnw -B test
+      - name: Pruebas unitarias
+        run: ./mvnw -B test -Dpruebas=unitaria
+      - name: Revisar que los JavaScript no tengan errores de sintaxis
+        run: for f in src/main/resources/static/js/*.js; do node --check "$f"; done
+
+  integracion:
+    name: 2 · Integración con PostgreSQL (15 %)
+    needs: unitarias
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: acopio
+          POSTGRES_PASSWORD: acopio
+          POSTGRES_DB: acopio
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PRUEBAS_DATABASE_URL: postgresql://acopio:acopio@localhost:5432/acopio
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - name: Pruebas de integración
+        run: ./mvnw -B test -Dpruebas=integracion
+
+  e2e:
+    name: 3 · De punta a punta (5 %)
+    needs: integracion
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: acopio
+          POSTGRES_PASSWORD: acopio
+          POSTGRES_DB: acopio
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PRUEBAS_DATABASE_URL: postgresql://acopio:acopio@localhost:5432/acopio
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - name: Pruebas de punta a punta
+        run: ./mvnw -B test -Dpruebas=e2e

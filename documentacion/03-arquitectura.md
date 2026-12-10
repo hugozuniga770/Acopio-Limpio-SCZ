@@ -4,8 +4,8 @@
 | :-- | :-- |
 | Proyecto | Acopio Limpio SCZ (Innovación & Creación, UPB Santa Cruz) |
 | Documento | Arquitectura |
-| Versión | 1.0 |
-| Fecha | 09/12/2026 |
+| Versión | 1.1 |
+| Fecha | 10/12/2026 |
 | Responsable | Hugo |
 
 ## 1. Capas
@@ -16,7 +16,7 @@
 | Web | `CalculadoraWeb`, `PilotoWeb`, `SaludWeb`, `ErroresWeb` | Las rutas `/api/...`; convierte errores en `{"error": "..."}` |
 | Controlador | `CalculadoraControlador`, `PilotoControlador` | Fórmulas, validaciones y la clave del panel |
 | Repositorio | `PilotoRepositorio` | SQL con JdbcTemplate |
-| Modelo | `Estimacion`, `SolicitudPiloto` | Los datos que viajan (records de Java) |
+| Modelo | `Estimacion`, `SolicitudPiloto`, `PedidoRegistrado` | Los datos que viajan (records de Java) |
 
 ## 2. Rutas
 
@@ -24,19 +24,22 @@
 | :-- | :-- | :-- |
 | `GET /` | La página | `index.html` |
 | `GET /api/calcular?viviendas=&participacion=&kgPorVivienda=&focos=&wattsPorFoco=` | La calculadora | `Estimacion` en JSON |
-| `POST /api/pilotos` (JSON) | Guardar un pedido | `201 {"ok": true, "id": n}` |
+| `POST /api/pilotos` (JSON) | Guardar un pedido | `201 {"ok": true, "id": n, "codigo": "..."}` (el código sirve para cancelarlo) |
 | `GET /api/pilotos` con encabezado `X-Clave` | El panel | Lista de pedidos o `403` |
+| `DELETE /api/pilotos/{id}` con `X-Codigo` (quien lo envió) o `X-Clave` (el equipo) | Cancelar o borrar un pedido | `{"ok": true}`, `403` si el código o la clave no sirven, `404` si no existe |
 | `GET /api/salud` | Render revisa que esté vivo (y que la base responda) | `{"estado": "ok"}` |
 
 ## 3. Base de datos
 
-Tabla `solicitud_piloto` ([`schema.sql`](../src/main/resources/schema.sql)): `id` (identidad), `nombre` VARCHAR(80), `rol` VARCHAR(30), `condominio` VARCHAR(120), `viviendas` INTEGER, `whatsapp` VARCHAR(20), `comentario` VARCHAR(300), `creado_en` TIMESTAMP WITH TIME ZONE. Se crea sola al arrancar si no existe.
+Tabla `solicitud_piloto` ([`schema.sql`](../src/main/resources/schema.sql)): `id` (identidad), `nombre` VARCHAR(80), `rol` VARCHAR(30), `condominio` VARCHAR(120), `viviendas` INTEGER, `whatsapp` VARCHAR(20), `comentario` VARCHAR(300), `creado_en` TIMESTAMP WITH TIME ZONE, `codigo_hash` VARCHAR(64) (huella SHA-256 del código para cancelar). Se crea sola al arrancar si no existe; si viene de la versión 1.0, `ALTER TABLE ... ADD COLUMN IF NOT EXISTS` le agrega `codigo_hash` sin perder pedidos.
 
 ## 4. Flujo
 
 **Calculadora:** la persona mueve un control → `calculadora.js` espera 250 ms → `GET /api/calcular` → `CalculadoraWeb` → `CalculadoraControlador.calcular` → JSON → la página pinta los números y la barra de 24 h.
 
-**Pedido de piloto:** `piloto.js` → `POST /api/pilotos` → `PilotoWeb.registrar` → `PilotoControlador.registrar` (valida) → `PilotoRepositorio.insertar` → PostgreSQL.
+**Pedido de piloto:** `piloto.js` → `POST /api/pilotos` → `PilotoWeb.registrar` → `PilotoControlador.registrar` (valida) → `PilotoRepositorio.insertar` → PostgreSQL → la página guarda `id` y `codigo` mientras siga abierta.
+
+**Cancelar:** «Cancelar este pedido» → `DELETE /api/pilotos/{id}` con `X-Codigo` → `PilotoControlador.borrar` compara la huella → `PilotoRepositorio.borrar`. En el panel, «Borrar» hace lo mismo con `X-Clave`.
 
 ## 5. Decisiones
 
@@ -49,3 +52,5 @@ Tabla `solicitud_piloto` ([`schema.sql`](../src/main/resources/schema.sql)): `id
 | D-05 | Plan gratis + robot `despierto.yml` | El plan gratis se duerme a los 15 minutos; el robot lo mantiene despierto solo durante la feria |
 | D-06 | El QR se dibuja en el navegador con la dirección real | Si Render cambia el nombre, el QR sigue bien sin tocar nada |
 | D-07 | Ilustración SVG propia en la portada | Los renders de Canva no se pudieron descargar desde el entorno de trabajo; se puede reemplazar por el render (05 §6) |
+| D-08 | Cada pedido trae su propio código para cancelarlo; en la base solo queda su huella | Quien se equivocó lo arregla sin pedirle nada al equipo, y la prueba en vivo borra su pedido sin conocer `ADMIN_CLAVE` |
+| D-09 | Pruebas en pirámide 80 / 15 / 5 con etiquetas de JUnit 5 (`@Tag`) | Las unitarias son rápidas y van primero; integración y punta a punta usan PostgreSQL de verdad en GitHub Actions |

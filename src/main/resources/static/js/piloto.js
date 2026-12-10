@@ -5,6 +5,8 @@
   const estado = document.getElementById("piloto-estado");
   const viviendas = document.getElementById("p-viviendas");
   const boton = formulario.querySelector("button[type=submit]");
+  const cancelar = document.getElementById("cancelar-pedido");
+  let ultimoPedido = null; // { id, codigo } del último pedido enviado desde este navegador
 
   function mostrarEstado(texto, tipo) {
     estado.textContent = texto;
@@ -47,12 +49,35 @@
       if (!respuesta.ok) throw new Error(cuerpo.error || "No se pudo enviar.");
       formulario.reset();
       viviendas.dataset.escrito = "";
+      ultimoPedido = cuerpo.id > 0 ? { id: cuerpo.id, codigo: cuerpo.codigo } : null;
+      cancelar.hidden = !ultimoPedido;
       mostrarEstado(`¡Listo, ${pedido.nombre.trim()}! Te escribimos por WhatsApp para coordinar el piloto.`, "ok");
     } catch (error) {
       const sinConexion = error instanceof TypeError || error instanceof SyntaxError;
       mostrarEstado(sinConexion ? "No pudimos conectar con el servidor. Probá de nuevo en un momento." : error.message, "error");
     } finally {
       boton.disabled = false;
+    }
+  });
+
+  // Cancelar el pedido recién enviado: el servidor lo borra si el código coincide.
+  cancelar.addEventListener("click", async () => {
+    if (!ultimoPedido) return;
+    cancelar.disabled = true;
+    try {
+      const respuesta = await fetch(`/api/pilotos/${ultimoPedido.id}`, {
+        method: "DELETE",
+        headers: { "X-Codigo": ultimoPedido.codigo },
+      });
+      const cuerpo = await respuesta.json();
+      if (!respuesta.ok && respuesta.status !== 404) throw new Error(cuerpo.error || "No se pudo cancelar.");
+      ultimoPedido = null;
+      cancelar.hidden = true;
+      mostrarEstado("Pedido cancelado. Si querés, podés enviarlo de nuevo.", "ok");
+    } catch (error) {
+      mostrarEstado(error instanceof TypeError ? "No pudimos conectar con el servidor." : error.message, "error");
+    } finally {
+      cancelar.disabled = false;
     }
   });
 }

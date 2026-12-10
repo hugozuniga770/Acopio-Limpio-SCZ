@@ -1,0 +1,37 @@
+# Prueba la página publicada en Render (PruebaEnVivoTest): salud, calculadora y un pedido de prueba
+# que se guarda en la base y se borra al final con su propio código. No necesita la clave del panel.
+# Corre sola después de cada push a main (cuando pasan las Pruebas y Render ya publicó), a mano desde
+# Actions → «Prueba en vivo» → Run workflow, y cada mañana a las 08:00 de Bolivia.
+name: Prueba en vivo
+
+on:
+  workflow_run:
+    workflows: [Pruebas]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "0 12 * * *"
+
+env:
+  ACOPIO_URL: ${{ vars.ACOPIO_URL || 'https://acopio-limpio-scz.onrender.com' }}
+
+jobs:
+  en-vivo:
+    name: Página publicada en Render
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - name: Esperar a que Render publique el último cambio
+        if: github.event_name == 'workflow_run'
+        run: sleep 60
+      - name: Despertar el servicio (plan gratis)
+        run: curl -fsS --max-time 120 --retry 3 --retry-delay 10 "$ACOPIO_URL/api/salud"
+      - name: Pruebas en vivo
+        run: ./mvnw -B test -Dpruebas=en-vivo -Dpruebas.excluir=ninguna

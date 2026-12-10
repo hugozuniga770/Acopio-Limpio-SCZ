@@ -11,3 +11,6 @@
 .admin-tabla th { background: var(--hondo); color: var(--crema-fija); font-weight: 700; white-space: nowrap; }
 .admin-tabla td:nth-child(1), .admin-tabla td:nth-child(6) { text-align: right; }
 .admin-tabla td:nth-child(2), .admin-tabla td:nth-child(7) { white-space: nowrap; }
+.borrar { min-height: 36px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--coral); background: transparent; color: var(--coral); font: 700 14px var(--letra); cursor: pointer; white-space: nowrap; }
+.borrar.confirmar { background: var(--coral); color: #fff; }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }

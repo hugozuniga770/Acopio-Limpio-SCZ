@@ -7,9 +7,9 @@
 | Integrantes | Uriel, Santiago, Gonzalo, Misael y Hugo |
 | Proyecto | MVP para la feria: página del biodigestor comunitario, calculadora de biogás y registro de pedidos de piloto |
 | Tecnología | Java 17, Spring Boot 4.1 (JdbcTemplate), PostgreSQL en Render, HTML + CSS + JavaScript, Docker, Maven |
-| Versión | 1.0 |
-| Fecha | 09/12/2026 |
-| Estado | Publicado en <https://acopio-limpio-scz.onrender.com> · 16 pruebas automáticas en verde y probado contra PostgreSQL |
+| Versión | 1.1 |
+| Fecha | 10/12/2026 |
+| Estado | Publicado en <https://acopio-limpio-scz.onrender.com> · 65 pruebas automáticas (52 unitarias · 10 de integración · 3 de punta a punta) en GitHub Actions con PostgreSQL, más una prueba en vivo después de cada publicación |
 
 ## 1. Qué hace
 
@@ -17,9 +17,9 @@
 | :-- | :-- |
 | **Página** | Presenta la solución con el estilo del Canva de la Entrega 2: problema validado, cómo funciona, por qué cambiar y lo que **no** prometemos (luz gratis para los departamentos) |
 | **Calculadora** | Pones viviendas, % que separa y kg por vivienda; el servidor Java devuelve kg orgánicos, m³ de biogás, kWh, bolivianos y **horas de luz** para las áreas comunes |
-| **Pedí un piloto** | Formulario (nombre, rol, condominio, viviendas, WhatsApp). Se guarda en **PostgreSQL** en la nube |
+| **Pedí un piloto** | Formulario (nombre, rol, condominio, viviendas, WhatsApp). Se guarda en **PostgreSQL** en la nube. Si alguien se equivoca, **Cancelar este pedido** lo borra |
 | **QR y modo feria** | El QR apunta solo a la dirección donde está publicada la página. **Mostrar QR en grande** lo pone a pantalla completa; **Descargar QR** baja un PNG para la maqueta |
-| **Panel de pedidos** | `/admin.html`: con la clave `ADMIN_CLAVE` muestra los pedidos y los baja en CSV (meta de la feria: 10) |
+| **Panel de pedidos** | `/admin.html`: con la clave `ADMIN_CLAVE` muestra los pedidos, los baja en CSV y borra los de prueba (meta de la feria: 10) |
 
 ## 2. Fórmulas de la calculadora
 
@@ -106,11 +106,16 @@ Guion y preguntas probables: [10 · Guía para la feria](documentacion/10-guia-p
 ./mvnw spring-boot:run          # Windows: mvnw.cmd spring-boot:run
 ```
 
-Abrí <http://localhost:8080>. Pruebas automáticas:
+Abrí <http://localhost:8080>. Pruebas automáticas (pirámide 80 / 15 / 5, detalle en [07 · Pruebas](documentacion/07-pruebas.md)):
 
 ```bash
-./mvnw test                     # Windows: mvnw.cmd test
+./mvnw test                          # las 65 (Windows: mvnw.cmd test)
+./mvnw test -Dpruebas=unitaria       # solo las 52 unitarias
+./mvnw test -Dpruebas=integracion    # las 10 de integración
+./mvnw test -Dpruebas=e2e            # las 3 de punta a punta
 ```
+
+En GitHub no hace falta correr nada: cada `git push` las corre en **Actions** (unitarias → integración con PostgreSQL → punta a punta) y, si pasan y Render publica, la **prueba en vivo** crea un pedido de prueba en la página publicada y lo borra.
 
 ## 7. Estructura
 
@@ -122,10 +127,10 @@ mvnw, mvnw.cmd, .mvn/           Maven incluido
 src/main/java/com/acopiolimpio/
   AcopioApplication.java        punto de entrada (main)
   ConexionBaseDeDatos.java      DATABASE_URL de Render → conexión JDBC
-  modelo/                       Estimacion, SolicitudPiloto
+  modelo/                       Estimacion, SolicitudPiloto, PedidoRegistrado
   controlador/                  CalculadoraControlador (fórmulas), PilotoControlador (validaciones)
   repositorio/PilotoRepositorio.java   SQL con JdbcTemplate
-  web/                          rutas /api/calcular, /api/pilotos, /api/salud y manejo de errores
+  web/                          rutas /api/calcular, /api/pilotos (POST, GET, DELETE), /api/salud y errores
 src/main/resources/
   application.properties        puerto, base y clave
   schema.sql                    tabla solicitud_piloto
@@ -133,8 +138,15 @@ src/main/resources/
   static/admin.html             el panel de pedidos
   static/css/                   estilos (colores y letras del Canva)
   static/js/                    calculadora, formulario, QR y panel
-src/test/                       16 pruebas (JUnit 5 + H2)
-.github/workflows/              pruebas en cada push y robot para que no se duerma
+src/test/java/com/acopiolimpio/
+  unitarias/                    52 pruebas unitarias (80 %)
+  integracion/                  10 pruebas de integración con la base (15 %)
+  e2e/                          3 recorridos de punta a punta (5 %)
+  envivo/                       3 pruebas contra la página publicada (no cuentan en la pirámide)
+.github/workflows/
+  pruebas.yml                   la pirámide en cada push (con PostgreSQL)
+  en-vivo.yml                   prueba la página publicada y borra su pedido de prueba
+  despierto.yml                 robot para que Render no se duerma en la feria
 documentacion/                  01 a 10
 ```
 

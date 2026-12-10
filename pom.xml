@@ -20,6 +20,11 @@
     <properties>
         <java.version>17</java.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <!-- Qué pruebas correr (etiquetas @Tag). Vacío = todas menos las «en-vivo».
+             ./mvnw test -Dpruebas=unitaria | integracion | e2e
+             ./mvnw test -Dpruebas=en-vivo -Dpruebas.excluir=ninguna   (necesita ACOPIO_URL) -->
+        <pruebas></pruebas>
+        <pruebas.excluir>en-vivo</pruebas.excluir>
     </properties>
 
     <dependencies>
@@ -60,6 +65,14 @@
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <groups>${pruebas}</groups>
+                    <excludedGroups>${pruebas.excluir}</excludedGroups>
+                </configuration>
             </plugin>
         </plugins>
     </build>

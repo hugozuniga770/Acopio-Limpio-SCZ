@@ -10,3 +10,7 @@ CREATE TABLE IF NOT EXISTS solicitud_piloto (
     comentario  VARCHAR(300),
     creado_en   TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
+
+-- Versión 1.1: huella SHA-256 del código para que cada persona pueda cancelar su pedido.
+-- IF NOT EXISTS: en la base de Render la tabla ya existía sin esta columna.
+ALTER TABLE solicitud_piloto ADD COLUMN IF NOT EXISTS codigo_hash VARCHAR(64);

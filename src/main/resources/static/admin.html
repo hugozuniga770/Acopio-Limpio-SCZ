@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pedidos de piloto · Acopio Limpio SCZ</title>
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=League+Spartan:wght@700;800&display=swap">
+<link rel="stylesheet" href="css/estilos.css">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<header class="barra">
+  <a class="marca" href="/">Acopio Limpio <span>SCZ</span></a>
+</header>
+<main class="banda crema">
+  <div class="contenido">
+    <h1 class="admin-titulo">Pedidos de piloto</h1>
+    <p class="fuente">Solo para el equipo. La clave es la variable ADMIN_CLAVE de Render (Environment).</p>
+    <form class="tarjeta admin-clave" id="form-clave">
+      <label>Clave <input type="password" id="clave" autocomplete="current-password" required></label>
+      <button class="boton boton-hondo" type="submit">Ver pedidos</button>
+    </form>
+    <p class="estado" id="admin-estado" role="status"></p>
+    <div id="admin-resultado" hidden>
+      <div class="admin-resumen">
+        <p class="cifra" id="admin-total">0</p>
+        <p>pedidos registrados <span class="suave">· meta de la feria: 10</span></p>
+        <button class="boton boton-lima" type="button" id="descargar-csv">Descargar CSV</button>
+      </div>
+      <div class="tabla-envoltura">
+        <table class="admin-tabla">
+          <thead><tr><th>#</th><th>Fecha</th><th>Nombre</th><th>Rol</th><th>Condominio</th><th>Viviendas</th><th>WhatsApp</th><th>Comentario</th></tr></thead>
+          <tbody id="admin-filas"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</main>
+<script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acopio Limpio SCZ · Biodigestor para condominios</title>
+<meta name="description" content="Calculá cuánta energía podría generar la basura orgánica de tu condominio en Santa Cruz y pedí un piloto de separación con Acopio Limpio SCZ.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=League+Spartan:wght@600;700;800&family=Space+Mono:wght@700&display=swap">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<header class="barra">
+  <a class="marca" href="#inicio">Acopio Limpio <span>SCZ</span></a>
+  <nav class="menu" aria-label="Secciones">
+    <a href="#problema">Problema</a>
+    <a href="#como-funciona">Cómo funciona</a>
+    <a href="#calculadora">Calculadora</a>
+    <a class="boton boton-lima chico" href="#piloto">Pedir piloto</a>
+  </nav>
+</header>
+
+<main>
+  <!-- 1. Portada -->
+  <section class="banda hondo portada" id="inicio">
+    <div class="portada-texto">
+      <span class="pildora lima">Proyecto UPB · concepto en validación</span>
+      <h1>La basura orgánica se trata el mismo día, dentro del condominio</h1>
+      <p class="bajada">Un biodigestor comunitario convierte los restos orgánicos en biogás para la luz de las áreas comunes y en abono para los jardines. Con separación guiada, mantenimiento y un reporte mensual de impacto.</p>
+      <div class="acciones">
+        <a class="boton boton-lima" href="#calculadora">Calcular mi condominio</a>
+        <a class="boton boton-borde" href="#piloto">Pedir un piloto</a>
+      </div>
+    </div>
+    <figure class="escena" aria-label="Ilustración: orgánicos separados entran al biodigestor, el biogás va al generador que prende la luz de las áreas comunes y el abono va a los jardines">
+      <svg viewBox="0 0 600 430" role="img" aria-hidden="true">
+        <circle cx="410" cy="175" r="150" fill="#1d5244"/>
+        <!-- edificios (las ventanas quedan apagadas: la energía es para áreas comunes) -->
+        <rect x="40" y="62" width="140" height="278" fill="#1a4a3d"/>
+        <rect x="40" y="62" width="140" height="8" fill="#2b6a57"/>
+        <g fill="#24604f" id="ventanas">
+          <rect x="58" y="88" width="24" height="20" rx="2"/><rect x="98" y="88" width="24" height="20" rx="2"/><rect x="138" y="88" width="24" height="20" rx="2"/>
+          <rect x="58" y="126" width="24" height="20" rx="2"/><rect x="98" y="126" width="24" height="20" rx="2"/><rect x="138" y="126" width="24" height="20" rx="2"/>
+          <rect x="58" y="164" width="24" height="20" rx="2"/><rect x="98" y="164" width="24" height="20" rx="2"/><rect x="138" y="164" width="24" height="20" rx="2"/>
+          <rect x="58" y="202" width="24" height="20" rx="2"/><rect x="98" y="202" width="24" height="20" rx="2"/><rect x="138" y="202" width="24" height="20" rx="2"/>
+          <rect x="58" y="240" width="24" height="20" rx="2"/><rect x="98" y="240" width="24" height="20" rx="2"/><rect x="138" y="240" width="24" height="20" rx="2"/>
+        </g>
+        <rect x="190" y="128" width="100" height="212" fill="#174437"/>
+        <rect x="190" y="128" width="100" height="7" fill="#24604f"/>
+        <use href="#ventanas" transform="translate(168 63) scale(.65 .99)"/>
+        <!-- suelo -->
+        <rect x="8" y="336" width="584" height="84" rx="18" fill="#1d5244"/>
+        <rect x="8" y="336" width="584" height="6" rx="3" fill="#2f6f5c"/>
+        <!-- cerco del área técnica -->
+        <g stroke="#2f6f5c" stroke-width="3">
+          <path d="M306 262 H538"/>
+          <path d="M310 262 V340 M333 262 V340 M356 262 V340 M379 262 V340 M402 262 V340 M425 262 V340 M448 262 V340 M471 262 V340 M494 262 V340 M517 262 V340 M538 262 V340"/>
+        </g>
+        <!-- tacho de orgánicos -->
+        <ellipse cx="277" cy="340" rx="22" ry="4" fill="#0d3026" opacity=".7"/>
+        <rect x="262" y="298" width="30" height="40" rx="3" fill="#b9d66b"/>
+        <rect x="259" y="292" width="36" height="8" rx="3" fill="#8fb04a"/>
+        <path d="M277 308 c-8 6 -6 16 0 18 c6 -2 8 -12 0 -18z" fill="#123d32"/>
+        <rect x="292" y="314" width="20" height="6" fill="#cfc7ad"/>
+        <!-- biodigestor tubular -->
+        <ellipse cx="395" cy="340" rx="96" ry="7" fill="#0d3026" opacity=".7"/>
+        <rect x="310" y="278" width="172" height="58" rx="29" fill="#e9e3cf"/>
+        <path d="M310 307 h172 a29 29 0 0 1 -29 29 h-114 a29 29 0 0 1 -29 -29z" fill="#d6ceb4"/>
+        <rect x="328" y="284" width="136" height="9" rx="4.5" fill="#fffdf5"/>
+        <g stroke="#c4bc9f" stroke-width="3"><path d="M352 279 V335 M394 278 V336 M436 279 V335"/></g>
+        <!-- abono hacia el jardín -->
+        <path class="abono" d="M336 336 C328 398 268 398 238 378" fill="none" stroke="#b9d66b" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>
+        <!-- tubería de biogás con flujo animado -->
+        <path d="M452 280 V240 H512 V292" fill="none" stroke="#f4efdf" stroke-width="6" stroke-linejoin="round"/>
+        <path class="flujo" d="M452 280 V240 H512 V292" fill="none" stroke="#b9d66b" stroke-width="3" stroke-dasharray="3 11" stroke-linecap="round"/>
+        <!-- generador -->
+        <ellipse cx="513" cy="340" rx="30" ry="5" fill="#0d3026" opacity=".7"/>
+        <rect x="490" y="292" width="46" height="45" rx="6" fill="#b9d66b"/>
+        <rect x="490" y="292" width="46" height="8" rx="4" fill="#d3e89a"/>
+        <g stroke="#123d32" stroke-width="2.5"><path d="M499 310 H527 M499 318 H527 M499 326 H527"/></g>
+        <path d="M536 322 H568" stroke="#f4efdf" stroke-width="2" opacity=".7"/>
+        <!-- poste de luz de áreas comunes -->
+        <defs><radialGradient id="brillo"><stop offset="0" stop-color="#f6ffd8" stop-opacity=".95"/><stop offset=".45" stop-color="#b9d66b" stop-opacity=".45"/><stop offset="1" stop-color="#b9d66b" stop-opacity="0"/></radialGradient></defs>
+        <circle class="luz" cx="568" cy="214" r="46" fill="url(#brillo)"/>
+        <rect x="565" y="214" width="6" height="126" fill="#e9e3cf"/>
+        <rect x="556" y="206" width="24" height="10" rx="3" fill="#e9e3cf"/>
+        <circle cx="568" cy="219" r="5" fill="#fffde8"/>
+        <!-- jardín -->
+        <rect x="40" y="354" width="196" height="26" rx="4" fill="#5b4a33"/>
+        <g fill="#8fb04a"><circle cx="62" cy="352" r="12"/><circle cx="104" cy="350" r="14"/><circle cx="150" cy="352" r="12"/><circle cx="196" cy="350" r="14"/></g>
+        <g fill="#b9d66b"><circle cx="80" cy="346" r="9"/><circle cx="126" cy="344" r="10"/><circle cx="174" cy="346" r="9"/><circle cx="218" cy="348" r="8"/></g>
+        <!-- rótulos -->
+        <g class="rotulo">
+          <text x="277" y="368" text-anchor="middle">Orgánicos</text>
+          <text x="396" y="368" text-anchor="middle">Biodigestor</text>
+          <text x="514" y="368" text-anchor="middle">Generador</text>
+          <text x="482" y="230" text-anchor="middle">Biogás</text>
+          <text x="590" y="158" text-anchor="end">Luz de áreas comunes</text>
+          <text x="138" y="404" text-anchor="middle">Abono para jardines</text>
+        </g>
+      </svg>
+    </figure>
+  </section>
+
+  <!-- 2. Problema -->
+  <section class="banda crema" id="problema">
+    <div class="contenido">
+      <h2>Del problema a la oportunidad</h2>
+      <p class="fuente">Problema parcialmente validado · 16 entrevistas individuales, noviembre de 2026 (14 en edificio o condominio)</p>
+      <div class="problema">
+        <div class="datos">
+          <article class="tarjeta"><strong class="cifra">8 de 14</strong><p>tuvieron un problema con la basura el último mes</p></article>
+          <article class="tarjeta"><strong class="cifra">6 de 14</strong><p>vivieron retrasos del camión recolector</p></article>
+          <article class="tarjeta lima"><strong class="cifra">3 de 14 · Bs 50–150</strong><p>pagaron limpiezas extra</p></article>
+        </div>
+        <ul class="hallazgos">
+          <li><strong>El olor viene de lo orgánico,</strong> cerca del 50 % de la basura de la ciudad.</li>
+          <li><strong>Donde el basurero está cerrado y se vacía seguido,</strong> casi no hay problema.</li>
+          <li><strong>Separar se abandona</strong> por falta de constancia y de beneficio: «si uno no recibe nada a cambio, no se siente satisfecho».</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Cómo funciona -->
+  <section class="banda crema" id="como-funciona">
+    <div class="contenido">
+      <h2>De residuo a recurso</h2>
+      <p class="fuente">Flujo conceptual · no todos los orgánicos son aptos</p>
+      <ol class="flujo-pasos">
+        <li>Separar lo orgánico apto</li>
+        <li>Biodigestor en el condominio</li>
+        <li class="activo">Biogás</li>
+        <li>Generador</li>
+        <li>Luz de áreas comunes</li>
+      </ol>
+      <div class="ramas">
+        <p class="rama menta">Lo que queda (digestato) → abono para los jardines</p>
+        <p class="rama arena">Inorgánicos → recolección habitual</p>
+      </div>
+      <div class="servicio">
+        <article class="tarjeta"><h3>Separación guiada</h3><p>Acompañamos a los vecinos para que separen lo orgánico y no lo dejen a la semana.</p></article>
+        <article class="tarjeta"><h3>Mantenimiento</h3><p>Nos ocupamos del equipo para que funcione y sea seguro.</p></article>
+        <article class="tarjeta"><h3>Reporte mensual</h3><p>Kg tratados, energía generada y abono, para que todos vean el beneficio.</p></article>
+      </div>
+      <p class="aviso"><strong>Lo que no prometemos:</strong> luz gratis para los departamentos. La energía es para las áreas comunes y el abono para los jardines.</p>
+
+      <h2 class="separado">Por qué cambiar</h2>
+      <div class="tabla-envoltura">
+        <table class="comparar">
+          <thead><tr><th>Hoy usan</th><th>Qué pasa</th><th>Con Acopio Limpio</th></tr></thead>
+          <tbody>
+            <tr><td>Contenedor abierto o con candado</td><td>La basura espera al camión y se pudre</td><td>Lo orgánico se trata el mismo día, en el lugar</td></tr>
+            <tr><td>Fumigación y limpiezas extra</td><td>Un gasto que se repite</td><td>Se ataca la causa del olor: lo orgánico</td></tr>
+            <tr><td>Programas de reciclaje</td><td>Se abandonan sin beneficio</td><td>Beneficio visible (luz y abono) y un servicio que sostiene la separación</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fuente">En nuestra búsqueda solo encontramos biodigestores rurales o en mercados, no en condominios urbanos.</p>
+    </div>
+  </section>
+
+  <!-- 4. Calculadora -->
+  <section class="banda hondo" id="calculadora">
+    <div class="contenido">
+      <h2>¿Cuánta energía podría generar tu condominio?</h2>
+      <p class="fuente">Estimación teórica antes de pérdidas adicionales · por validar en el piloto</p>
+      <div class="calc">
+        <form class="calc-datos" id="form-calculadora" novalidate>
+          <div class="campo">
+            <label for="viviendas">Viviendas del condominio <output id="viviendas-texto">100</output></label>
+            <input type="range" id="viviendas-rango" min="10" max="500" step="10" value="100" aria-label="Viviendas (deslizador)">
+            <input type="number" id="viviendas" name="viviendas" min="1" max="5000" value="100" inputmode="numeric">
+          </div>
+          <div class="campo">
+            <label for="participacion">Viviendas que separan <output id="participacion-texto">50 %</output></label>
+            <input type="range" id="participacion" name="participacion" min="0" max="100" step="5" value="50">
+          </div>
+          <div class="campo">
+            <label for="kgPorVivienda">Kg de orgánicos por vivienda que separa, al día</label>
+            <input type="number" id="kgPorVivienda" name="kgPorVivienda" min="0.1" max="5" step="0.1" value="1.8" inputmode="decimal">
+            <div class="atajos" role="group" aria-label="Escenarios">
+              <button type="button" class="atajo activo" data-kg="1.8">1,8 kg · escenario de la presentación</button>
+              <button type="button" class="atajo" data-kg="0.5">0,5 kg · meta mínima del piloto</button>
+            </div>
+          </div>
+          <fieldset class="campo">
+            <legend>Luces de las áreas comunes <span class="suave">(ejemplo, cambialo)</span></legend>
+            <div class="par">
+              <label>Focos <input type="number" id="focos" name="focos" min="0" max="5000" value="100" inputmode="numeric"></label>
+              <label>Watts por foco <input type="number" id="wattsPorFoco" name="wattsPorFoco" min="1" max="500" value="10" inputmode="numeric"></label>
+            </div>
+          </fieldset>
+          <button type="button" class="enlace" id="restablecer">Volver al escenario de la presentación</button>
+        </form>
+
+        <div class="calc-resultado" aria-live="polite">
+          <span class="pildora coral">Estimación teórica · por validar</span>
+          <p class="grande"><span id="r-kwh-mes">548,1</span> <small>kWh/mes</small></p>
+          <p class="valor" id="r-bs">Valor de referencia: Bs 548 al mes a Bs 1/kWh</p>
+          <ol class="cadena">
+            <li><strong id="r-hogares">50</strong><span>viviendas separando</span></li>
+            <li><strong id="r-kg">90 kg</strong><span>orgánicos al día</span></li>
+            <li><strong id="r-biogas">9 m³</strong><span>biogás al día</span></li>
+            <li><strong id="r-kwh-dia">18,3 kWh</strong><span>electricidad al día</span></li>
+          </ol>
+          <div class="luz-dia">
+            <p><strong id="r-horas">18,3 h al día</strong> <span id="r-horas-detalle">de luz para 100 focos de 10 W</span></p>
+            <div class="reloj" aria-hidden="true"><div class="reloj-lleno" id="r-barra" style="width:76%"></div></div>
+            <div class="reloj-marcas" aria-hidden="true"><span>0 h</span><span>12 h</span><span>24 h</span></div>
+          </div>
+          <p class="estado" id="calc-estado" role="status"></p>
+          <a class="boton boton-lima" href="#piloto" id="usar-datos">Pedir un piloto con estos datos</a>
+        </div>
+      </div>
+      <details class="supuestos">
+        <summary>Cómo calculamos</summary>
+        <ol>
+          <li>Viviendas × participación = viviendas que separan.</li>
+          <li>× kg por vivienda = kg de orgánicos al día.</li>
+          <li>× 0,1 m³ por kg = biogás al día (referencia de Tiquipaya, Bolivia).</li>
+          <li>× 5,8 kWh por m³ × 35 % del generador = electricidad al día.</li>
+          <li>× 30 días = kWh al mes; × Bs 1 por kWh = valor de referencia.</li>
+          <li>Electricidad al día ÷ potencia de los focos = horas de luz.</li>
+        </ol>
+        <p>Son cifras teóricas antes de pérdidas adicionales. El abono no se calcula todavía: lo mediremos en el piloto.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- 5. Piloto -->
+  <section class="banda crema" id="piloto">
+    <div class="contenido piloto">
+      <div class="piloto-texto">
+        <h2>Pedí un piloto para tu condominio</h2>
+        <ol class="pasos">
+          <li><strong>Nos dejás tus datos</strong> y te escribimos por WhatsApp.</li>
+          <li><strong>Cinco días de separación</strong> con 5 a 8 hogares de tu condominio.</li>
+          <li><strong>Pesamos los kg de cada día</strong> y medimos la constancia y la limpieza de las bolsas.</li>
+          <li><strong>Te mostramos los resultados</strong> para decidir juntos.</li>
+        </ol>
+        <p class="ideal">Ideal para condominios de unas 80 viviendas o más, con un punto de basura problemático y áreas verdes.</p>
+        <p class="encuesta">¿Vivís en un edificio o condominio? Ayudanos también con <a id="enlace-encuesta" href="https://docs.google.com/forms/d/e/1FAIpQLSdP_xuVT7ENThlFonwnDBK-mXlLD8saqn3dLewR0lDjq0QWxA/viewform" target="_blank" rel="noopener">nuestra encuesta</a>.</p>
+      </div>
+
+      <form class="tarjeta formulario" id="form-piloto" novalidate>
+        <label>Tu nombre <input name="nombre" maxlength="80" autocomplete="name" required></label>
+        <label>Tu rol
+          <select name="rol" required>
+            <option value="">Elegí una opción</option>
+            <option>Administración</option>
+            <option>Residente</option>
+            <option>Personal del condominio</option>
+            <option>Otro</option>
+          </select>
+        </label>
+        <label>Condominio o edificio <input name="condominio" maxlength="120" required></label>
+        <div class="par">
+          <label>Viviendas <input name="viviendas" id="p-viviendas" type="number" min="1" max="5000" inputmode="numeric"></label>
+          <label>WhatsApp <input name="whatsapp" type="tel" maxlength="20" autocomplete="tel" placeholder="70012345" required></label>
+        </div>
+        <label><span>Comentario <span class="suave">(opcional)</span></span><textarea name="comentario" maxlength="300" rows="3"></textarea></label>
+        <label class="trampa" aria-hidden="true">Sitio web <input name="sitio" tabindex="-1" autocomplete="off"></label>
+        <label class="casilla"><input type="checkbox" name="acepta" required> Acepto que el equipo de Acopio Limpio SCZ me escriba por WhatsApp sobre el piloto.</label>
+        <button class="boton boton-hondo" type="submit">Enviar pedido</button>
+        <p class="estado" id="piloto-estado" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- 6. QR para la feria -->
+  <section class="banda hondo qr-banda" id="qr">
+    <div class="contenido qr-contenido">
+      <div class="qr-caja" id="qr-chico" role="img" aria-label="Código QR de esta página"></div>
+      <div>
+        <h2>Escaneá y abrí esta página en tu celular</h2>
+        <p class="bajada">Calculá tu condominio y pedí un piloto en un minuto.</p>
+        <div class="acciones">
+          <a class="boton boton-lima" href="#feria">Mostrar QR en grande</a>
+          <button class="boton boton-borde" type="button" id="descargar-qr">Descargar QR (PNG)</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Modo feria: se abre con #feria y ocupa toda la pantalla -->
+<div class="feria" id="feria" role="dialog" aria-label="QR para la feria">
+  <a class="feria-cerrar" href="#qr" aria-label="Cerrar">×</a>
+  <p class="marca grande-marca">Acopio Limpio <span>SCZ</span></p>
+  <div class="qr-caja enorme" id="qr-grande"></div>
+  <p class="feria-texto">Escaneá, calculá tu condominio y pedí un piloto</p>
+</div>
+
+<footer class="pie">
+  <p><strong>Acopio Limpio SCZ</strong> · Uriel, Santiago, Gonzalo, Misael y Hugo</p>
+  <p>Innovación &amp; Creación · UPB Santa Cruz · Mgtr. Marlon Yohan Rivera Rivera</p>
+  <p class="suave">Proyecto universitario. Las cifras son estimaciones teóricas por validar.</p>
+</footer>
+
+<script src="js/vendor/qrcode.js"></script>
+<script src="js/calculadora.js"></script>
+<script src="js/piloto.js"></script>
+<script src="js/feria.js"></script>
+</body>
+</html>

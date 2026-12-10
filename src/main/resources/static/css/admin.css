@@ -1,0 +1,13 @@
+/* Panel de pedidos (admin.html): reutiliza estilos.css y agrega la tabla. */
+.admin-titulo { font-size: clamp(32px, 4vw, 44px); }
+.admin-clave { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; max-width: 520px; }
+.admin-clave label { display: grid; gap: 6px; font-weight: 700; flex: 1 1 220px; }
+.admin-clave input { min-height: 46px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--linea); background: var(--fondo); color: var(--tinta); font: 400 16px var(--letra); }
+.admin-clave .boton { width: auto; }
+.admin-resumen { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px 16px; margin: 8px 0 18px; }
+.admin-resumen .boton { margin-left: auto; }
+.admin-tabla { width: 100%; border-collapse: collapse; background: var(--papel); border-radius: 14px; overflow: hidden; font-size: 15px; }
+.admin-tabla th, .admin-tabla td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--linea); vertical-align: top; }
+.admin-tabla th { background: var(--hondo); color: var(--crema-fija); font-weight: 700; white-space: nowrap; }
+.admin-tabla td:nth-child(1), .admin-tabla td:nth-child(6) { text-align: right; }
+.admin-tabla td:nth-child(2), .admin-tabla td:nth-child(7) { white-space: nowrap; }

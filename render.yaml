@@ -1,0 +1,25 @@
+# Render: el servicio web en Java y la base PostgreSQL (documentacion/05-operacion.md).
+# Se crea todo junto desde el panel de Render: New → Blueprint → este repositorio.
+services:
+  - type: web
+    name: acopio-limpio-scz
+    runtime: docker
+    plan: free  # se duerme tras 15 min sin visitas y tarda ~1 minuto en despertar (D-05)
+    region: virginia  # la más cerca de Bolivia
+    healthCheckPath: /api/salud
+    autoDeployTrigger: commit  # cada push a main vuelve a publicar la página
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: acopio-db
+          property: connectionString
+      - key: ADMIN_CLAVE
+        generateValue: true  # clave para /admin.html; se ve en Render → Environment
+
+databases:
+  - name: acopio-db
+    plan: free  # 1 GB; la base gratis vence a los 30 días (D-04)
+    region: virginia
+    databaseName: acopio
+    user: acopio
+    ipAllowList: []  # solo el servicio de Render puede entrar

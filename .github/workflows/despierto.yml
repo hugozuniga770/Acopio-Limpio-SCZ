@@ -1,0 +1,19 @@
+# Render gratis se duerme tras 15 minutos sin visitas y tarda ~1 minuto en despertar (D-05).
+# Para la feria: visita la página cada 10 minutos de 08:00 a 22:00 de Bolivia (12:00 a 02:00 UTC).
+# Solo corre si en GitHub → Settings → Secrets and variables → Actions → Variables existe
+# ACOPIO_URL (por ejemplo https://acopio-limpio-scz.onrender.com). Al terminar la feria, bórrenla.
+name: Mantener despierto
+
+on:
+  schedule:
+    - cron: "*/10 12-23 * * *"
+    - cron: "*/10 0-1 * * *"
+  workflow_dispatch:
+
+jobs:
+  visitar:
+    runs-on: ubuntu-latest
+    if: vars.ACOPIO_URL != ''
+    steps:
+      - name: Despertar
+        run: curl -fsS --max-time 120 --retry 2 "${{ vars.ACOPIO_URL }}/api/salud" || true
